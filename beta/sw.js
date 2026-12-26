@@ -1,7 +1,7 @@
 // Boss Order without internet: this service worker keeps one thing, the game's page (everything is inside it). build.mjs copies it to sw.js next to each page.
 // The internet always comes first, so players get the newest version; the kept page is used only when there is no answer, or a very slow one.
-// Live (/boss-order/) and beta (/boss-order/beta/) each have their own, with their own store. Beta is inside live's path, so anything that is not exactly HOME is left alone.
-const ON = true;      // build.mjs writes false here to switch it off (src/luring.js)
+// Live and beta (beta/ under it) each have their own, with their own store. Beta is inside live's path, so anything that is not exactly HOME is left alone.
+const ON = false;      // build.mjs writes false here to switch it off (src/luring.js)
 const HOME = new URL('./', self.location).href, STORE = 'boss-order ' + HOME, SLOW = 4000, SLOWER = 12000;      // ms to wait for the first answer, and for the whole page
 
 const get = () => fetch(HOME, { cache: 'no-cache', credentials: 'same-origin' }), wait = ms => new Promise(f => setTimeout(f, ms)), old = () => caches.match(HOME, { cacheName: STORE }).catch(() => undefined);
